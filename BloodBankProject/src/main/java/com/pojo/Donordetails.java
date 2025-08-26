@@ -9,8 +9,16 @@ public class Donordetails {
 	private String dateOfRegiteration;
 	private String donorBloodGroup;
 	private String Password;
+	private String role;
 	
 	
+	
+	public String getRole() {
+		return role;
+	}
+	public void setRole(String role) {
+		this.role = role;
+	}
 	public String getDonorBloodGroup() {
 		return donorBloodGroup;
 	}

@@ -11,10 +11,13 @@
 <center>
 <%
 request.getParameter("list1");
+request.getParameter("uid");
 %>
+<h1>Request raised by you</h1>
+<c:if test="${!list1.isEmpty() }">
 <table border = 1px>
 
-<h1>Request raised by you</h1>
+
 <tr>
 <th>Request id</th>
 <th>Patient Name</th>
@@ -35,7 +38,11 @@ request.getParameter("list1");
 </tr>
 </c:forEach>
 </table>
-<a href = "BackServlet?uid=${list1.get(0).getUid()}">Back</a>
+</c:if>
+<c:if test="${list1.isEmpty() }">
+<h2>No Request Raised by You !!</h2>
+</c:if>
+<a href = "BackServlet?uid=${uid}">Back</a>
 </center>
 </body>
 </html>

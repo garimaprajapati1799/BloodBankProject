@@ -38,11 +38,9 @@ public class insert extends HttpServlet {
 			d.setdMail(request.getParameter("dMail"));
 			d.setDateOfRegiteration(request.getParameter("dateOfRegiteration"));
 			d.setPassword(request.getParameter("passsword"));
+			d.setRole(request.getParameter("role"));
 			BloodDonorRegisterationDao.saveDonorsDetails(d);
-			List<Donordetails> dl= BloodDonorRegisterationDao.allData();
-			request.setAttribute("list", dl);
-			RequestDispatcher rs = request.getRequestDispatcher("view.jsp");
-			rs.forward(request, response);
+            response.sendRedirect("index.jsp");		
 			
 		
 		

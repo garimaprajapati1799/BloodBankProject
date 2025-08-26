@@ -24,6 +24,10 @@
 <input type = "date" name="dateOfRegiteration"><br><br>
 <label for = "password">Password</label>
 <input type = "password" name = "passsword" minlength="10" required><br><br>
+<select name = "role">
+<option value = "admin">Admin</option>
+<option value = "donor">Donor</option>
+</select>
 <button>Submit</button>
 
 

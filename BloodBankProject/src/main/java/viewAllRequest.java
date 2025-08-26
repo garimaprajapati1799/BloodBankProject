@@ -35,6 +35,7 @@ public class viewAllRequest extends HttpServlet {
 		List<Raiserequestpojo> list = BloodDonorRegisterationDao.viewAllRaiseRequest(Integer.parseInt(request.getParameter("uid")));
 		request.setAttribute("list2", list);
 		request.setAttribute("uid",Integer.parseInt(request.getParameter("uid")));
+		request.setAttribute("d", BloodDonorRegisterationDao.fetchById(Integer.parseInt(request.getParameter("uid"))));
 		RequestDispatcher rs = request.getRequestDispatcher("viewAllRequestRaised.jsp");
 		rs.forward(request, response);
 	}

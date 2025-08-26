@@ -9,11 +9,13 @@
 <body>
 <%
 request.getAttribute("d");
+request.getAttribute("uid");
 
 %>
 <center>
 <h1>Blood Donor Update Page</h1>
 <form action="update" method = "post">
+<input type="hidden" name="uid" value="${uid }">
 <label for = "dId">Donor's id</label>
 <input type = "text" name = "dId" value = "${d.getdId()}" readonly><br><br>
 <label for = "name">Donor's Name</label>

@@ -34,7 +34,7 @@ public class BloodDonorRegisterationDao {
 public static boolean saveDonorsDetails(Donordetails d) {
 	
 	Connection cn = myConnection();
-	String insert = "insert into donor_details(dId,donor_name,donor_mob,age,d_mail,date_of_registeration,blood_group,Pswrd) values(?,?,?,?,?,?,?,?)";
+	String insert = "insert into donor_details(dId,donor_name,donor_mob,age,d_mail,date_of_registeration,blood_group,Pswrd,role) values(?,?,?,?,?,?,?,?,?)";
 	try {
 		PreparedStatement ps = cn.prepareStatement(insert);
 		ps.setInt(1,d.getdId());
@@ -45,6 +45,7 @@ public static boolean saveDonorsDetails(Donordetails d) {
 		ps.setString(6, d.getDateOfRegiteration());
 		ps.setString(7, d.getDonorBloodGroup());
 		ps.setString(8, d.getPassword());
+		ps.setString(9, d.getRole());
 		int a= ps.executeUpdate();
 		if(a>0) {
 			System.out.println("Data inserted");
@@ -73,6 +74,7 @@ public static List<Donordetails> allData(){
 			d.setdMail(rs.getString(5));
 			d.setDateOfRegiteration(rs.getString(6));
 			d.setDonorBloodGroup(rs.getString(7));
+			d.setRole(rs.getString(9));
             li.add(d);
 		}
 	} catch (SQLException e) {
@@ -116,6 +118,7 @@ public static Donordetails fetchById(int id) {
 			d.setdMail(rs.getString(5));
 			d.setDonorBloodGroup(rs.getString(7));
 			d.setDateOfRegiteration(rs.getString(6));	
+			d.setRole(rs.getString(9));
 		}
 		
 	} catch (SQLException e) {
@@ -162,6 +165,7 @@ public static Donordetails LoginData(Loginpojo lp) {
 	    	d.setdMail(rs.getString("d_mail"));
 	    	d.setDateOfRegiteration(rs.getString("date_of_registeration"));
 	    	d.setDonorBloodGroup(rs.getString("blood_group"));
+	    	d.setRole(rs.getString("role"));
 	    }
 	} catch (SQLException e) {
 		// TODO Auto-generated catch block

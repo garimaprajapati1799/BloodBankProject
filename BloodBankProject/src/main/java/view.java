@@ -34,6 +34,7 @@ public class view extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		List<Donordetails> dl= BloodDonorRegisterationDao.allData();
 		request.setAttribute("list", dl);
+		request.setAttribute("uid",Integer.parseInt(request.getParameter("uid")));
 		RequestDispatcher rs = request.getRequestDispatcher("view.jsp");
 		rs.forward(request, response);
 		

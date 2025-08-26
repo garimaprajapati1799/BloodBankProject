@@ -10,10 +10,11 @@
 <body>
 <center>
   <%
-  
+  request.getAttribute("uid");
       request.getAttribute("list");
   %>
 <h1>Blood Donor's Details</h1>
+<c:if test="${!list.isEmpty() }">
 <table border = 1px>
 <tr>
 <th> id</th>
@@ -23,6 +24,7 @@
 <th> Blood group</th>
 <th> Date of registration</th>
 <th>Age</th>
+<th>Role</th>
 <th>Actions</th>
 </tr>
 <c:forEach items = "${list}" var = "a">
@@ -34,10 +36,16 @@
 <td>${a.getDonorBloodGroup()}</td>
 <td>${a.getDateOfRegiteration()}</td>
 <td>${a.getAge()}</td>
-<td><a href = "update?dId=${a.getdId()}">Update</a>/<a href = "delete?dId=${a.getdId()}">Delete</a></td>
+<td>${a.getRole()}</td>
+<td><a href = "update?dId=${a.getdId()}&uid=${uid}">Update</a>/<a href = "delete?dId=${a.getdId()}&uid=${uid}">Delete</a></td>
 </tr>
 </c:forEach>
 </table>
+</c:if>
+<c:if test="${list.isEmpty() }">
+<h2>No Donor Registered !!</h2>
+</c:if>
+<a href = "BackServlet?uid=${uid}">Back</a>
 </center>
 
 </body>

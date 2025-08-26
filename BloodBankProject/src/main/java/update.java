@@ -35,6 +35,7 @@ public class update extends HttpServlet {
 		int id = Integer.parseInt(request.getParameter("dId"));
 		Donordetails d = BloodDonorRegisterationDao.fetchById(id);
 		request.setAttribute("d",d);
+		request.setAttribute("uid", request.getParameter("uid"));
 		RequestDispatcher rs = request.getRequestDispatcher("update.jsp");
 		rs.forward(request, response);
 		
@@ -42,7 +43,7 @@ public class update extends HttpServlet {
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		Donordetails d = new Donordetails();
-		
+		int uid=Integer.parseInt(request.getParameter("uid"));
 		int id = Integer.parseInt(request.getParameter("dId"));
 		d.setdId(id);
 		d.setDonorName(request.getParameter("donorName"));
@@ -53,7 +54,7 @@ public class update extends HttpServlet {
 		d.setAge(age);
 		d.setDateOfRegiteration(request.getParameter("dateOfRegiteration"));
 		BloodDonorRegisterationDao.updateData(d);
-		response.sendRedirect("view");
+		response.sendRedirect("view?uid="+uid);
 		
 	}
 

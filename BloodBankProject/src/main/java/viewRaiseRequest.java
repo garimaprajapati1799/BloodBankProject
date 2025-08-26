@@ -34,6 +34,7 @@ public class viewRaiseRequest extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		List<Raiserequestpojo> list1= BloodDonorRegisterationDao.raiseRequestByID(Integer.parseInt(request.getParameter("uid")));
 		request.setAttribute("list1", list1);
+		request.setAttribute("uid",Integer.parseInt(request.getParameter("uid")));
 		RequestDispatcher rs = request.getRequestDispatcher("viewRequestByYou.jsp");
 		rs.forward(request, response);
 	}

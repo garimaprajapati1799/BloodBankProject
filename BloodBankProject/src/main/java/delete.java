@@ -30,8 +30,9 @@ public class delete extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String did = request.getParameter("dId");
 		int i = Integer.parseInt(did);
+		int uid=Integer.parseInt(request.getParameter("uid"));
 		BloodDonorRegisterationDao.deleteData(i);
-		response.sendRedirect("view");
+		response.sendRedirect("view?uid="+uid);
 	}
 
 	
